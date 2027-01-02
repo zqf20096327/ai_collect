@@ -938,11 +938,11 @@
   }
  },
  "LazyAGI/LazyMind": {
-  "commit_7d": 13,
-  "commit_90d": 272,
+  "commit_7d": 5,
+  "commit_90d": 260,
   "rel_ver": "v0.5.1",
   "rel_pub": "2026-11-18",
-  "rel_days": 38,
+  "rel_days": 45,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -958,10 +958,10 @@
    "Python": 16,
    "SCSS": 2
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261205",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4258,11 +4258,11 @@
   }
  },
  "OpenByteInc/QuantDinger": {
-  "commit_90d": 212,
-  "commit_7d": 12,
-  "rel_ver": "v7.2.2",
-  "rel_pub": "2026-12-25",
-  "rel_days": 1,
+  "commit_90d": 211,
+  "commit_7d": 17,
+  "rel_ver": "v7.2.11",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4278,10 +4278,10 @@
    "PowerShell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261207",
    "contrib": "20261107",
    "lang": "20261107"
@@ -4857,12 +4857,12 @@
   }
  },
  "weavon/weavon": {
-  "commit_90d": 5002,
-  "commit_7d": 2259,
-  "rel_ver": "v0.3.2",
-  "rel_pub": "2026-12-22",
-  "rel_days": 4,
-  "rel_n90": 5,
+  "commit_90d": 5582,
+  "commit_7d": 466,
+  "rel_ver": "v0.3.3",
+  "rel_pub": "2026-12-27",
+  "rel_days": 6,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4877,10 +4877,10 @@
    "C": 4,
    "JavaScript": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
@@ -5692,6 +5692,27 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "luochang212/agent-project": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 69,
+   "Python": 31,
+   "Shell": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

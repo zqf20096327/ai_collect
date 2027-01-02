@@ -224,7 +224,7 @@
   "commit_90d": 34,
   "rel_ver": "0.2.24",
   "rel_pub": "2026-11-27",
-  "rel_days": 29,
+  "rel_days": 36,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -244,10 +244,10 @@
    "HTML": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -870,10 +870,10 @@
    "Python": 94,
    "Makefile": 6
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6321,6 +6321,29 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "sayantaniy/itzamatch": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 53,
+   "Python": 26,
+   "CSS": 19,
+   "Mako": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

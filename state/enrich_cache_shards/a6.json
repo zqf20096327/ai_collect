@@ -221,11 +221,11 @@
  },
  "zhimaAi/chatwiki": {
   "commit_7d": 3,
-  "commit_90d": 30,
-  "rel_ver": "v2.11.5",
-  "rel_pub": "2026-12-25",
-  "rel_days": 1,
-  "rel_n90": 10,
+  "commit_90d": 33,
+  "rel_ver": "v2.11.6",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -240,10 +240,10 @@
    "Python": 2,
    "TypeScript": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -330,11 +330,11 @@
   }
  },
  "Nixtla/mlforecast": {
-  "commit_7d": 0,
-  "commit_90d": 69,
+  "commit_7d": 1,
+  "commit_90d": 60,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-07-10",
-  "rel_days": 169,
+  "rel_days": 176,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -349,10 +349,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1375,8 +1375,8 @@
   }
  },
  "BeRo1985/pasllm": {
-  "commit_7d": 6,
-  "commit_90d": 6,
+  "commit_7d": 0,
+  "commit_90d": 34,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1391,10 +1391,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6388,6 +6388,29 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "max-pantom/plasma": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 27,
+   "JavaScript": 23,
+   "TypeScript": 18,
+   "Python": 16,
+   "WGSL": 9
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

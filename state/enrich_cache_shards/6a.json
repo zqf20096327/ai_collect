@@ -380,11 +380,11 @@
   }
  },
  "event-catalog/eventcatalog": {
-  "commit_90d": 186,
-  "commit_7d": 2,
+  "commit_90d": 181,
+  "commit_7d": 0,
   "rel_ver": "@eventcatalog/core@5.25.1",
   "rel_pub": "2026-12-23",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -400,10 +400,10 @@
    "JavaScript": 2,
    "CSS": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -496,11 +496,11 @@
   }
  },
  "wzc520pyfm/ant-design-x-vue": {
-  "commit_90d": 138,
+  "commit_90d": 139,
   "commit_7d": 1,
   "rel_ver": "v1.6.1",
   "rel_pub": "2026-11-12",
-  "rel_days": 44,
+  "rel_days": 51,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -516,10 +516,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -582,11 +582,11 @@
   }
  },
  "razzant/ouroboros": {
-  "commit_90d": 20322,
-  "commit_7d": 88,
+  "commit_90d": 19565,
+  "commit_7d": 8,
   "rel_ver": "v7.14.8",
   "rel_pub": "2026-12-25",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -602,10 +602,10 @@
    "HTML": 0,
    "Java": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -640,12 +640,12 @@
   }
  },
  "datalayer/jupyter-mcp-server": {
-  "commit_90d": 47,
-  "commit_7d": 1,
-  "rel_ver": "v2.2.7",
-  "rel_pub": "2026-12-16",
-  "rel_days": 10,
-  "rel_n90": 4,
+  "commit_90d": 122,
+  "commit_7d": 78,
+  "rel_ver": "v2.3.17",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 4,
@@ -664,10 +664,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4712,10 +4712,10 @@
    "Shell": 9,
    "Jinja": 1
   },
-  "enriched_at": "20270101",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20270101",
-   "security": "20261203",
+   "security": "20270102",
    "contrib": "20261103",
    "lang": "20261103",
    "commit": "20270101"
@@ -5697,8 +5697,8 @@
   }
  },
  "Panchovix/stable-diffusion-webui-reForge": {
-  "commit_90d": 774,
-  "commit_7d": 94,
+  "commit_90d": 822,
+  "commit_7d": 47,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5713,10 +5713,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
@@ -6192,6 +6192,28 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "ninachaubal/inkpot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 86,
+   "Metal": 12,
+   "Python": 1,
+   "Jinja": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

@@ -87,12 +87,12 @@
   }
  },
  "i-am-bee/beeai-framework": {
-  "commit_90d": 355,
-  "commit_7d": 30,
+  "commit_90d": 420,
+  "commit_7d": 83,
   "rel_ver": "typescript_v0.1.33",
   "rel_pub": "2026-12-04",
-  "rel_days": 22,
-  "rel_n90": 6,
+  "rel_days": 29,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -107,10 +107,10 @@
    "Jupyter Notebook": 3,
    "JavaScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -229,13 +229,13 @@
   }
  },
  "openeverest/openeverest": {
-  "commit_90d": 307,
-  "commit_7d": 44,
-  "rel_ver": "v2.0.0-alpha.2",
-  "rel_pub": "2026-12-18",
-  "rel_days": 8,
-  "rel_n90": 7,
-  "rel_pre": true,
+  "commit_90d": 451,
+  "commit_7d": 172,
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
+  "rel_n90": 9,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
   "sec_worst": "high",
@@ -251,10 +251,10 @@
    "JavaScript": 0,
    "Starlark": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261212",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5514,9 +5514,9 @@
    "Python": 36,
    "HTML": 15
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "release": "20261203",
+   "release": "20270102",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203",

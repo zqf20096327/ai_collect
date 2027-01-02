@@ -1368,9 +1368,9 @@
   }
  },
  "kesha-antonov/react-native-chat": {
-  "rel_ver": "v7.3.0",
-  "rel_pub": "2026-12-03",
-  "rel_days": 0,
+  "rel_ver": "v7.8.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1384,16 +1384,16 @@
    "JavaScript": 6,
    "CSS": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "release": "20261203",
+   "release": "20270102",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261203"
+   "commit": "20270102"
   },
-  "commit_90d": 192,
-  "commit_7d": 31
+  "commit_90d": 308,
+  "commit_7d": 23
  },
  "matjesg/deepflash2": {
   "rel_ver": "v0.3.0",
@@ -5130,10 +5130,10 @@
   }
  },
  "EL4CTEO/rust-blender-mcp": {
-  "rel_ver": "v0.6.0",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
-  "rel_n90": 8,
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5146,16 +5146,16 @@
    "JavaScript": 1,
    "Python": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "release": "20261219",
+   "release": "20270102",
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205",
-   "commit": "20261224"
+   "commit": "20270102"
   },
-  "commit_90d": 135,
-  "commit_7d": 22
+  "commit_90d": 146,
+  "commit_7d": 11
  },
  "lufox-digital/composer-agent-skill-plugin": {
   "rel_ver": "v2.1.1",
@@ -5818,13 +5818,16 @@
    "Shell": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261230",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20261230",
    "security": "20261230",
    "contrib": "20261230",
-   "lang": "20261230"
-  }
+   "lang": "20261230",
+   "commit": "20270102"
+  },
+  "commit_90d": 48,
+  "commit_7d": 48
  },
  "shashikantdev3/guessproof": {
   "rel_ver": null,
@@ -5936,6 +5939,31 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "process-intelligence-research/ENFORCE": {
+  "rel_ver": "v2.0.1",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Jupyter Notebook": 90,
+   "Python": 10,
+   "Shell": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

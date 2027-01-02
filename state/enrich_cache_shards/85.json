@@ -5347,13 +5347,16 @@
    "PowerShell": 3,
    "Inno Setup": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20261215",
    "security": "20261215",
    "contrib": "20261215",
-   "lang": "20261215"
-  }
+   "lang": "20261215",
+   "commit": "20270102"
+  },
+  "commit_90d": 12,
+  "commit_7d": 1
  },
  "iscyy/YOLOAir": {
   "commit_90d": 1,
@@ -5833,6 +5836,56 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "HappyGamerGoose/Vector": {
+  "rel_ver": "v2.0",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 100
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "a01284614505-web/xuyan-public": {
+  "rel_ver": "rp-play-v4.0.0-208-beta.2-world-hotfix-test",
+  "rel_pub": "2026-12-30",
+  "rel_days": 3,
+  "rel_n90": 6,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 88,
+   "TypeScript": 5,
+   "Java": 4,
+   "Python": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

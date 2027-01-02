@@ -353,8 +353,8 @@
   }
  },
  "amitshekhariitbhu/ai-engineering-interview-questions": {
-  "commit_90d": 146,
-  "commit_7d": 8,
+  "commit_90d": 148,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -365,10 +365,10 @@
   "lang": {
    "Markdown": 100
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -483,8 +483,8 @@
   }
  },
  "WASasquatch/was-node-suite-comfyui": {
-  "commit_90d": 155,
-  "commit_7d": 11,
+  "commit_90d": 142,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -497,22 +497,22 @@
    "JavaScript": 27,
    "CSS": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Open-Source-Legal/OpenContracts": {
-  "commit_90d": 787,
-  "commit_7d": 532,
-  "rel_ver": "v3.1.1",
-  "rel_pub": "2026-09-10",
-  "rel_days": 107,
-  "rel_n90": 0,
+  "commit_90d": 1163,
+  "commit_7d": 366,
+  "rel_ver": "v4.0.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 4,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -527,21 +527,21 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "goodroot/hyprwhspr": {
-  "commit_90d": 487,
-  "commit_7d": 20,
-  "rel_ver": "v1.62.0",
-  "rel_pub": "2026-12-25",
-  "rel_days": 1,
+  "commit_90d": 364,
+  "commit_7d": 10,
+  "rel_ver": "v1.64.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -557,21 +557,21 @@
    "Nix": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "tensorlakeai/tensorlake": {
-  "commit_90d": 97,
-  "commit_7d": 5,
+  "commit_90d": 83,
+  "commit_7d": 0,
   "rel_ver": "cli-v0.6.6",
   "rel_pub": "2026-12-25",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -594,10 +594,10 @@
    "JavaScript": 1,
    "Just": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -752,11 +752,11 @@
   }
  },
  "NVIDIA/SkillEvaluator": {
-  "commit_90d": 852,
-  "commit_7d": 8,
+  "commit_90d": 988,
+  "commit_7d": 147,
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-12-16",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -772,10 +772,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4834,7 +4834,7 @@
  "ruvnet/agentdb": {
   "rel_ver": "v3.10.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 1,
+  "rel_days": 53,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -4850,16 +4850,16 @@
    "Shell": 3,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "release": "20261111",
+   "release": "20270102",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111",
-   "commit": "20261118"
+   "commit": "20270102"
   },
-  "commit_90d": 76,
-  "commit_7d": 1
+  "commit_90d": 79,
+  "commit_7d": 3
  },
  "KeenThera/SECSE": {
   "rel_ver": "v1.4.0",
@@ -6550,6 +6550,25 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "Romanian-AI-Initiative/evaluation": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

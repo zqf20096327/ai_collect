@@ -209,12 +209,12 @@
   }
  },
  "meta-pytorch/torchrec": {
-  "commit_7d": 10,
-  "commit_90d": 438,
+  "commit_7d": 11,
+  "commit_90d": 421,
   "rel_ver": "v1.10.0-rc1",
   "rel_pub": "2026-12-01",
-  "rel_days": 25,
-  "rel_n90": 2,
+  "rel_days": 32,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -229,10 +229,10 @@
    "CMake": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4573,16 +4573,16 @@
    "JavaScript": 3,
    "Shell": 1
   },
-  "enriched_at": "20261231",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20261231",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
-   "commit": "20261203"
+   "commit": "20270102"
   },
-  "commit_90d": 185,
-  "commit_7d": 24
+  "commit_90d": 461,
+  "commit_7d": 66
  },
  "BruceKe365/STM32F411-PPG-Pulse-Monitor": {
   "rel_ver": "v1.0.0",

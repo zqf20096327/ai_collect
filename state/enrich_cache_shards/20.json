@@ -117,11 +117,11 @@
   }
  },
  "tuya/TuyaOpen": {
-  "commit_90d": 104,
-  "commit_7d": 10,
+  "commit_90d": 115,
+  "commit_7d": 14,
   "rel_ver": "v1.10.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 37,
+  "rel_days": 44,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -137,10 +137,10 @@
    "Pawn": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -295,8 +295,8 @@
   }
  },
  "rociiu/talorys": {
-  "commit_90d": 181,
-  "commit_7d": 7,
+  "commit_90d": 183,
+  "commit_7d": 2,
   "rel_ver": "create-talorys@0.6.0",
   "rel_none": false,
   "sec_n": 0,
@@ -310,16 +310,16 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-12-25",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 3,
   "rel_pre": false
  },
@@ -3740,16 +3740,16 @@
    "C++": 2,
    "C": 1
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20261223",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
-   "commit": "20261203"
+   "commit": "20270102"
   },
-  "commit_90d": 261,
-  "commit_7d": 0
+  "commit_90d": 224,
+  "commit_7d": 1
  },
  "catmaniii/vibecraft": {
   "rel_ver": null,
@@ -5550,6 +5550,60 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "Srg719/Presentation-Studio": {
+  "rel_ver": "v1.0.6",
+  "rel_pub": "2026-12-26",
+  "rel_days": 7,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 58,
+   "JavaScript": 23,
+   "CSS": 10,
+   "HTML": 9,
+   "PowerShell": 1
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "DTKJS/StackChan-AI-Companion": {
+  "rel_ver": "v2026.12.25",
+  "rel_pub": "2026-12-24",
+  "rel_days": 9,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 97,
+   "NASL": 1,
+   "Python": 1,
+   "C++": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

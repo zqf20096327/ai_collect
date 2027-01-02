@@ -184,12 +184,12 @@
   }
  },
  "zilliztech/memsearch": {
-  "commit_90d": 96,
-  "commit_7d": 14,
-  "rel_ver": "v0.4.31",
-  "rel_pub": "2026-12-24",
+  "commit_90d": 104,
+  "commit_7d": 8,
+  "rel_ver": "v0.4.32",
+  "rel_pub": "2026-12-31",
   "rel_days": 2,
-  "rel_n90": 10,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -203,10 +203,10 @@
    "Shell": 10,
    "TypeScript": 6
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -341,11 +341,11 @@
   }
  },
  "qualcomm/ai-hub-models": {
-  "commit_90d": 447,
-  "commit_7d": 4,
+  "commit_90d": 408,
+  "commit_7d": 2,
   "rel_ver": "v0.70.0",
   "rel_pub": "2026-12-18",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -360,10 +360,10 @@
    "Shell": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1574,9 +1574,9 @@
   }
  },
  "Q-shuang-dot/ai-coding-welfare": {
-  "rel_ver": "data-20261203-0614",
-  "rel_pub": "2026-12-03",
-  "rel_days": 0,
+  "rel_ver": "data-20270101-1951",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1592,16 +1592,16 @@
    "PowerShell": 1,
    "Python": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "release": "20261203",
+   "release": "20270102",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261203"
+   "commit": "20270102"
   },
-  "commit_90d": 391,
-  "commit_7d": 18
+  "commit_90d": 351,
+  "commit_7d": 52
  },
  "google/ARC-GEN": {
   "rel_ver": "v1.0.0",
@@ -5334,13 +5334,16 @@
    "Swift": 0,
    "Astro": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20270102"
+  },
+  "commit_90d": 21478,
+  "commit_7d": 1967
  },
  "SiyabongaDlamini/YOU": {
   "rel_ver": "v1.4.0",
@@ -5957,6 +5960,33 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "augustocesarperin/oximd": {
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 100,
+   "Shell": 0,
+   "HTML": 0,
+   "Ruby": 0,
+   "Python": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

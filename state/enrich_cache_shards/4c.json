@@ -6026,5 +6026,55 @@
    "contrib": "20270101",
    "lang": "20270101"
   }
+ },
+ "tomatoespotatoes/xvi": {
+  "rel_ver": "v1.3.1",
+  "rel_pub": "2026-12-25",
+  "rel_days": 8,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 92,
+   "Python": 4,
+   "C++": 2,
+   "JavaScript": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "wasabihu/skillvet": {
+  "rel_ver": "v0.5.3",
+  "rel_pub": "2026-12-27",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
  }
 }

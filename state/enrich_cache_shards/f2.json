@@ -328,11 +328,11 @@
   }
  },
  "supabase/supabase-py": {
-  "commit_90d": 523,
-  "commit_7d": 19,
-  "rel_ver": "v3.0.0-a7",
-  "rel_pub": "2026-12-21",
-  "rel_days": 5,
+  "commit_90d": 542,
+  "commit_7d": 31,
+  "rel_ver": "v3.0.0-a8",
+  "rel_pub": "2026-12-29",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -348,10 +348,10 @@
    "Nix": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -384,12 +384,12 @@
   }
  },
  "specstoryai/getspecstory": {
-  "commit_90d": 239,
-  "commit_7d": 8,
-  "rel_ver": "v2.17.0",
-  "rel_pub": "2026-11-06",
-  "rel_days": 50,
-  "rel_n90": 3,
+  "commit_90d": 240,
+  "commit_7d": 7,
+  "rel_ver": "v2.17.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 5,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -403,10 +403,10 @@
    "Shell": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

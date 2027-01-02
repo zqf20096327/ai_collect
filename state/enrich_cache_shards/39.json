@@ -81,7 +81,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0b1",
   "rel_pub": "2026-11-01",
-  "rel_days": 53,
+  "rel_days": 62,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -94,10 +94,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -284,13 +284,13 @@
   }
  },
  "TNT-Likely/PanWatch": {
-  "commit_90d": 137,
-  "commit_7d": 10,
-  "rel_ver": "0.26.4",
-  "rel_pub": "2026-12-21",
-  "rel_days": 5,
+  "commit_90d": 125,
+  "commit_7d": 7,
+  "rel_ver": "desktop/0.2.0",
+  "rel_pub": "2027-01-02",
+  "rel_days": 0,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -304,18 +304,18 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "izhaorui/Zr.Admin.NET": {
-  "commit_90d": 243,
-  "commit_7d": 17,
+  "commit_90d": 221,
+  "commit_7d": 14,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -330,10 +330,10 @@
    "SCSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6645,6 +6645,59 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "DevAnimecx/free-ai-agent-stack": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-09-24",
+  "rel_days": 100,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 62,
+   "Python": 36,
+   "JavaScript": 2,
+   "CSS": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "ansonx44/pokemon-rpg": {
+  "rel_ver": "v1.10.2",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 95,
+   "CSS": 4,
+   "JavaScript": 1,
+   "Java": 1,
+   "Python": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

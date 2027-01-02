@@ -181,7 +181,7 @@
   "commit_90d": 9,
   "rel_ver": "v0.1.147",
   "rel_pub": "2026-11-25",
-  "rel_days": 31,
+  "rel_days": 38,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -197,10 +197,10 @@
    "CSS": 2,
    "Shell": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -293,11 +293,11 @@
   }
  },
  "NVIDIA-NeMo/Curator": {
-  "commit_7d": 5,
+  "commit_7d": 22,
   "commit_90d": 128,
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-10-09",
-  "rel_days": 78,
+  "rel_days": 85,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -313,22 +313,22 @@
    "CSS": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "gi-dellav/zerostack": {
-  "commit_7d": 23,
-  "commit_90d": 141,
-  "rel_ver": "v1.8.7",
-  "rel_pub": "2026-12-09",
-  "rel_days": 17,
-  "rel_n90": 3,
+  "commit_7d": 11,
+  "commit_90d": 151,
+  "rel_ver": "v1.8.8",
+  "rel_pub": "2026-12-26",
+  "rel_days": 7,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -343,10 +343,10 @@
    "Nix": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -366,10 +366,10 @@
    "Jupyter Notebook": 88,
    "Python": 12
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -396,11 +396,11 @@
   }
  },
  "azuwis/pianotrans": {
-  "commit_7d": 0,
-  "commit_90d": 1,
+  "commit_7d": 1,
+  "commit_90d": 2,
   "rel_ver": "v1.0",
   "rel_pub": "2022-02-22",
-  "rel_days": 1756,
+  "rel_days": 1775,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -416,10 +416,10 @@
    "Batchfile": 3,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -671,12 +671,12 @@
   }
  },
  "xrdevrob/QuestCameraKit": {
-  "commit_7d": 0,
+  "commit_7d": 8,
   "commit_90d": 8,
-  "rel_ver": "v81",
-  "rel_pub": "2025-11-09",
-  "rel_days": 342,
-  "rel_n90": 0,
+  "rel_ver": "v210",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -689,10 +689,10 @@
    "ShaderLab": 16,
    "Python": 1
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -914,12 +914,12 @@
   }
  },
  "himovo/movo": {
-  "commit_7d": 0,
-  "commit_90d": 326,
-  "rel_ver": "v0.2.10",
-  "rel_pub": "2026-12-04",
-  "rel_days": 13,
-  "rel_n90": 12,
+  "commit_7d": 63,
+  "commit_90d": 332,
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -934,11 +934,11 @@
    "JavaScript": 2,
    "CSS": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
-   "security": "20261018",
+   "commit": "20270102",
+   "release": "20270102",
+   "security": "20270102",
    "contrib": "20261018",
    "lang": "20261018"
   }

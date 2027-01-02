@@ -99,11 +99,11 @@
   }
  },
  "llmware-ai/llmware": {
-  "commit_7d": 1,
-  "commit_90d": 12,
-  "rel_ver": "v0.4.7",
-  "rel_pub": "2026-10-01",
-  "rel_days": 86,
+  "commit_7d": 31,
+  "commit_90d": 38,
+  "rel_ver": "v0.4.8",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -118,10 +118,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -337,11 +337,11 @@
   }
  },
  "root-project/root": {
-  "commit_7d": 78,
-  "commit_90d": 1661,
+  "commit_7d": 16,
+  "commit_90d": 1492,
   "rel_ver": "v6-42-02",
   "rel_pub": "2026-12-15",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -357,10 +357,10 @@
    "Python": 2,
    "CMake": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -463,8 +463,8 @@
   }
  },
  "zhnt/loushang": {
-  "commit_7d": 209,
-  "commit_90d": 7039,
+  "commit_7d": 323,
+  "commit_90d": 7395,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -479,10 +479,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -593,8 +593,8 @@
   }
  },
  "weimingwill/awesome-federated-learning": {
-  "commit_7d": 1,
-  "commit_90d": 1,
+  "commit_7d": 0,
+  "commit_90d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -606,10 +606,10 @@
    "Shell": 92,
    "Python": 8
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

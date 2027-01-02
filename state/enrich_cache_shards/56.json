@@ -1,7 +1,7 @@
 {
  "microsoft/AI-For-Beginners": {
   "commit_7d": 0,
-  "commit_90d": 108,
+  "commit_90d": 107,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "Vue": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -182,8 +182,8 @@
   }
  },
  "huhusmang/Awesome-LLMs-for-Vulnerability-Detection": {
-  "commit_7d": 7,
-  "commit_90d": 91,
+  "commit_7d": 9,
+  "commit_90d": 94,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -194,10 +194,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

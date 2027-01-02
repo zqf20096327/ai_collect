@@ -198,11 +198,11 @@
  },
  "najmuzzaman-mohammad/gawkbot": {
   "commit_7d": 0,
-  "commit_90d": 312,
+  "commit_90d": 114,
   "rel_ver": "v0.240.1",
   "rel_pub": "2026-10-10",
-  "rel_days": 23,
-  "rel_n90": 9,
+  "rel_days": 84,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -217,10 +217,10 @@
    "Shell": 2,
    "HTML": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261102",
-   "release": "20261102",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -250,11 +250,11 @@
   }
  },
  "diodiogod/TTS-Audio-Suite": {
-  "commit_7d": 5,
-  "commit_90d": 146,
+  "commit_7d": 26,
+  "commit_90d": 170,
   "rel_ver": "v6.0.0",
   "rel_pub": "2026-12-07",
-  "rel_days": 19,
+  "rel_days": 26,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -270,10 +270,10 @@
    "CSS": 0,
    "C": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -306,11 +306,11 @@
   }
  },
  "asheshgoplani/agent-deck": {
-  "commit_7d": 71,
-  "commit_90d": 983,
+  "commit_7d": 54,
+  "commit_90d": 988,
   "rel_ver": "v1.16.48",
   "rel_pub": "2026-12-25",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -326,10 +326,10 @@
    "TypeScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4686,11 +4686,11 @@
   }
  },
  "rokbenko/roboglot": {
-  "commit_90d": 1789,
-  "commit_7d": 185,
-  "rel_ver": "v0.34.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 23,
+  "commit_90d": 2770,
+  "commit_7d": 81,
+  "rel_ver": "v0.37.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 16,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4703,10 +4703,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
@@ -5331,6 +5331,36 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "melonlee/NeoHub": {
+  "commit_90d": 18,
+  "commit_7d": 18,
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 88,
+   "CSS": 12,
+   "Shell": 0,
+   "Python": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "commit": "20270102",
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

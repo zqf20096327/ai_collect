@@ -317,8 +317,8 @@
   }
  },
  "felladrin/awesome-ai-web-search": {
-  "commit_90d": 46,
-  "commit_7d": 2,
+  "commit_90d": 53,
+  "commit_7d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -329,10 +329,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5114,7 +5114,7 @@
  },
  "patrikeh/go-deep": {
   "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5125,10 +5125,10 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
@@ -5367,10 +5367,10 @@
   }
  },
  "DamienDrash/ferris-idea": {
-  "rel_ver": "v1.6.0",
-  "rel_pub": "2026-12-03",
-  "rel_days": 0,
-  "rel_n90": 5,
+  "rel_ver": "v1.21.0",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5385,9 +5385,9 @@
    "Kotlin": 0,
    "Swift": 0
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "release": "20261203",
+   "release": "20270102",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203",
@@ -5900,6 +5900,28 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "happy-momo/EASY-Knowledge-Graph-Builder": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 91,
+   "CSS": 8,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

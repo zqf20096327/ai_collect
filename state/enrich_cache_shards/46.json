@@ -379,11 +379,11 @@
  },
  "DeepMyst/Mysti": {
   "commit_7d": 0,
-  "commit_90d": 244,
+  "commit_90d": 53,
   "rel_ver": "v2.0.3-beta.4",
   "rel_pub": "2026-11-10",
-  "rel_days": 22,
-  "rel_n90": 4,
+  "rel_days": 53,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -400,10 +400,10 @@
    "HTML": 1,
    "Nix": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1005,12 +1005,12 @@
   }
  },
  "1runeberg/confichat": {
-  "commit_7d": 0,
-  "commit_90d": 18,
+  "commit_7d": 1,
+  "commit_90d": 7,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-09-20",
-  "rel_days": 58,
-  "rel_n90": 1,
+  "rel_days": 104,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1025,10 +1025,10 @@
    "Swift": 1,
    "Ruby": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

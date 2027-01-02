@@ -5267,5 +5267,55 @@
    "contrib": "20261231",
    "lang": "20261231"
   }
+ },
+ "soulteary/dify-with-classical-search": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 84,
+   "HTML": 14,
+   "Shell": 2
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "Eroui/nlsh": {
+  "rel_ver": "v0.1.3",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Go": 82,
+   "Shell": 15,
+   "Python": 2
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
  }
 }

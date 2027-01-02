@@ -198,11 +198,11 @@
   }
  },
  "lioensky/VCPToolBox": {
-  "commit_90d": 837,
-  "commit_7d": 90,
+  "commit_90d": 939,
+  "commit_7d": 123,
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-08-29",
-  "rel_days": 119,
+  "rel_days": 126,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -218,10 +218,10 @@
    "C#": 6,
    "TypeScript": 5
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4485,8 +4485,8 @@
   }
  },
  "udecode/ustack": {
-  "commit_90d": 964,
-  "commit_7d": 30,
+  "commit_90d": 937,
+  "commit_7d": 45,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4501,10 +4501,10 @@
    "Swift": 1,
    "HTML": 0
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261228",
    "contrib": "20261128",
    "lang": "20261128"

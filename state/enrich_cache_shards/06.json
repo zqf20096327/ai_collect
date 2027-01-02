@@ -48,10 +48,10 @@
   }
  },
  "rlaope/oh-my-hermes": {
-  "commit_90d": 9459,
-  "commit_7d": 1078,
-  "rel_ver": "v7.0.0",
-  "rel_pub": "2026-12-25",
+  "commit_90d": 10615,
+  "commit_7d": 1345,
+  "rel_ver": "omher-v1.5.1",
+  "rel_pub": "2027-01-01",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -68,10 +68,10 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -129,7 +129,7 @@
  },
  "ZeroLu/awesome-seedance": {
   "commit_90d": 181,
-  "commit_7d": 15,
+  "commit_7d": 14,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -140,10 +140,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -205,12 +205,12 @@
   }
  },
  "kubeshop/testkube": {
-  "commit_90d": 381,
-  "commit_7d": 37,
+  "commit_90d": 390,
+  "commit_7d": 29,
   "rel_ver": "2.17.0",
   "rel_pub": "2026-12-15",
-  "rel_days": 11,
-  "rel_n90": 7,
+  "rel_days": 18,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -228,10 +228,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1102,12 +1102,12 @@
   }
  },
  "nielstron/quantulum3": {
-  "commit_90d": 25,
-  "commit_7d": 25,
-  "rel_ver": "0.10.0",
-  "rel_pub": "2026-03-09",
-  "rel_days": 269,
-  "rel_n90": 0,
+  "commit_90d": 146,
+  "commit_7d": 8,
+  "rel_ver": "0.12.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 23,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1119,10 +1119,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5323,6 +5323,25 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "aubriaxamy/deepseek-pojia": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

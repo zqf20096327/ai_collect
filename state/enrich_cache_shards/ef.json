@@ -6413,5 +6413,32 @@
    "contrib": "20270101",
    "lang": "20270101"
   }
+ },
+ "tommac/baifai": {
+  "rel_ver": "v2.3.2",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "B": 12,
+   "Assembly": 6,
+   "Go": 3,
+   "C": 3
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
  }
 }

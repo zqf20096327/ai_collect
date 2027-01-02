@@ -79,11 +79,11 @@
   }
  },
  "Jpisnice/shadcn-ui-mcp-server": {
-  "commit_7d": 0,
-  "commit_90d": 14,
-  "rel_ver": "v3.0.0",
-  "rel_pub": "2026-10-03",
-  "rel_days": 14,
+  "commit_7d": 4,
+  "commit_90d": 7,
+  "rel_ver": "v3.0.1",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -99,10 +99,10 @@
    "JavaScript": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -142,11 +142,11 @@
   }
  },
  "drl990114/MarkFlowy": {
-  "commit_7d": 16,
-  "commit_90d": 304,
-  "rel_ver": "v1.5.2",
-  "rel_pub": "2026-12-22",
-  "rel_days": 4,
+  "commit_7d": 30,
+  "commit_90d": 287,
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -162,10 +162,10 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1186,11 +1186,11 @@
   }
  },
  "Leo-Corporation/ColorPicker": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": "6.9.1.2602",
   "rel_pub": "2026-02-20",
-  "rel_days": 279,
+  "rel_days": 316,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1204,10 +1204,10 @@
    "Inno Setup": 5,
    "Batchfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

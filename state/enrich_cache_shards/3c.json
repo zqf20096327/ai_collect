@@ -5440,9 +5440,9 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261227",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "release": "20261226",
+   "release": "20270102",
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218",

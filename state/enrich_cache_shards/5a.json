@@ -30,11 +30,11 @@
   }
  },
  "davisking/dlib": {
-  "commit_7d": 1,
-  "commit_90d": 63,
+  "commit_7d": 5,
+  "commit_90d": 61,
   "rel_ver": "v20.1",
   "rel_pub": "2026-11-14",
-  "rel_days": 42,
+  "rel_days": 49,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "CMake": 1,
    "C": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -414,11 +414,11 @@
   }
  },
  "openonion/connectonion": {
-  "commit_90d": 2468,
-  "commit_7d": 185,
-  "rel_ver": "v1.9.8.post1",
-  "rel_pub": "2026-12-25",
-  "rel_days": 1,
+  "commit_90d": 2353,
+  "commit_7d": 173,
+  "rel_ver": "v1.9.9a16",
+  "rel_pub": "2026-12-30",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -434,10 +434,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

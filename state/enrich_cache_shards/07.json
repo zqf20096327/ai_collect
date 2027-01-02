@@ -278,11 +278,11 @@
   }
  },
  "steven-jianhao-li/zotero-AI-Butler": {
-  "commit_90d": 184,
-  "commit_7d": 0,
-  "rel_ver": "v5.2.0",
-  "rel_pub": "2026-12-13",
-  "rel_days": 13,
+  "commit_90d": 202,
+  "commit_7d": 17,
+  "rel_ver": "v5.2.2",
+  "rel_pub": "2026-12-29",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -298,10 +298,10 @@
    "CSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5978,11 +5978,11 @@
   }
  },
  "kuaifan/dootask": {
-  "commit_90d": 159,
-  "commit_7d": 10,
-  "rel_ver": "v1.13.0",
-  "rel_pub": "2026-12-21",
-  "rel_days": 3,
+  "commit_90d": 162,
+  "commit_7d": 24,
+  "rel_ver": "v1.14.0",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -5998,10 +5998,10 @@
    "JavaScript": 8,
    "HTML": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
@@ -6204,6 +6204,33 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "prism-universe/flow-lang": {
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 66,
+   "Python": 20,
+   "HTML": 14,
+   "PowerShell": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

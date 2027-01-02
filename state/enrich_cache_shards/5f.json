@@ -6521,5 +6521,53 @@
    "contrib": "20261231",
    "lang": "20261231"
   }
+ },
+ "business-science/timetk": {
+  "commit_90d": 27,
+  "commit_7d": 20,
+  "rel_ver": "2.9.1",
+  "rel_pub": "2025-08-29",
+  "rel_days": 491,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 19,
+  "lang": {
+   "R": 99,
+   "CSS": 1
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "commit": "20270102",
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "Grar00t/muse-glimmer-asm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Assembly": 62,
+   "Python": 36,
+   "Makefile": 2
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
  }
 }

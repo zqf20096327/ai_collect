@@ -6350,5 +6350,24 @@
    "contrib": "20270101",
    "lang": "20270101"
   }
+ },
+ "process-intelligence-research/AI-in-Bio-Chemical-Engineering-Lecture-Coding": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Jupyter Notebook": 100
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
  }
 }

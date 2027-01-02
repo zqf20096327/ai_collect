@@ -298,11 +298,11 @@
   }
  },
  "qufei1993/skills-hub": {
-  "commit_7d": 12,
-  "commit_90d": 184,
-  "rel_ver": "v1.2.1",
-  "rel_pub": "2026-12-20",
-  "rel_days": 6,
+  "commit_7d": 1,
+  "commit_90d": 107,
+  "rel_ver": "v1.2.2",
+  "rel_pub": "2026-12-28",
+  "rel_days": 5,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -318,10 +318,10 @@
    "JavaScript": 5,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

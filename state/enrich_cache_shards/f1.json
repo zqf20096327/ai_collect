@@ -6109,5 +6109,28 @@
    "contrib": "20270101",
    "lang": "20270101"
   }
+ },
+ "Yagnik-Trivedi/documind": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 79,
+   "JavaScript": 10,
+   "CSS": 7,
+   "HTML": 2,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
  }
 }

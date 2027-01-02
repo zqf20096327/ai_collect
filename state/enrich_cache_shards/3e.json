@@ -240,11 +240,11 @@
   }
  },
  "Capsize-Games/airunner": {
-  "commit_90d": 857,
-  "commit_7d": 0,
+  "commit_90d": 855,
+  "commit_7d": 1,
   "rel_ver": "v6.1.29",
   "rel_pub": "2026-12-18",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -260,10 +260,10 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

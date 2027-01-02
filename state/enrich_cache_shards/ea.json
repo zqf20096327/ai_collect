@@ -170,11 +170,11 @@
    "Jupyter Notebook": 100,
    "Python": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20270102",
   "dim_ts": {
    "commit": "20261203",
    "release": "20261203",
-   "security": "20261203",
+   "security": "20270102",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -6724,6 +6724,51 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "apmantza/GreedySearch-pi": {
+  "rel_ver": "v2.1.6",
+  "rel_pub": "2026-07-21",
+  "rel_days": 165,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "JavaScript": 83,
+   "TypeScript": 9,
+   "TLA": 6,
+   "HTML": 1
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "DustArrowStable/langgraph-rag-workflows": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

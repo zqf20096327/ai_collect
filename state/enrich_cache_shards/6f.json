@@ -187,10 +187,10 @@
   }
  },
  "FB208/OpenBidKit_Yibiao": {
-  "commit_90d": 253,
-  "commit_7d": 27,
-  "rel_ver": "v2.36.4",
-  "rel_pub": "2026-12-24",
+  "commit_90d": 234,
+  "commit_7d": 26,
+  "rel_ver": "v2.37.3",
+  "rel_pub": "2026-12-31",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -207,10 +207,10 @@
    "C#": 5,
    "Python": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -247,11 +247,11 @@
   }
  },
  "DevXDojo/MrRSS": {
-  "commit_90d": 305,
-  "commit_7d": 27,
+  "commit_90d": 277,
+  "commit_7d": 0,
   "rel_ver": "v1.4.6",
   "rel_pub": "2026-12-19",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -272,10 +272,10 @@
    "CSS": 1,
    "Python": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5945,6 +5945,29 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "M-Abdul-Wasay/AI_Project": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 45,
+   "TypeScript": 12,
+   "Dart": 11,
+   "JavaScript": 9,
+   "CSS": 6
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

@@ -314,11 +314,11 @@
   }
  },
  "TanStack/ai": {
-  "commit_90d": 663,
-  "commit_7d": 65,
-  "rel_ver": "@tanstack/ai@1.8.0",
-  "rel_pub": "2026-11-20",
-  "rel_days": 36,
+  "commit_90d": 795,
+  "commit_7d": 157,
+  "rel_ver": "@tanstack/openai-base@1.6.0",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -334,10 +334,10 @@
    "Svelte": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -371,10 +371,10 @@
   }
  },
  "theopenco/llmgateway": {
-  "commit_90d": 1433,
-  "commit_7d": 252,
-  "rel_ver": "v1.31.0",
-  "rel_pub": "2026-12-21",
+  "commit_90d": 1418,
+  "commit_7d": 127,
+  "rel_ver": "v1.32.0",
+  "rel_pub": "2026-12-28",
   "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
@@ -400,10 +400,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -432,11 +432,11 @@
   }
  },
  "ashhart/TensorFold": {
-  "commit_90d": 26750,
-  "commit_7d": 1804,
-  "rel_ver": "v1.4.10",
-  "rel_pub": "2026-12-25",
-  "rel_days": 1,
+  "commit_90d": 28065,
+  "commit_7d": 1662,
+  "rel_ver": "v1.5.3",
+  "rel_pub": "2027-01-02",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -452,10 +452,10 @@
    "Python": 3,
    "Cuda": 2
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -519,11 +519,11 @@
   }
  },
  "ZHangZHengEric/Sage": {
-  "commit_90d": 618,
-  "commit_7d": 23,
+  "commit_90d": 620,
+  "commit_7d": 20,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 43,
+  "rel_days": 50,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -539,18 +539,18 @@
    "JavaScript": 8,
    "Rust": 4
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "currenjin/site-for-developers": {
-  "commit_90d": 105,
-  "commit_7d": 11,
+  "commit_90d": 106,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -559,18 +559,18 @@
   "sec_ids": [],
   "contrib_n": 41,
   "lang": {},
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "garylab/MakeMoneyWithAI": {
-  "commit_90d": 109,
-  "commit_7d": 7,
+  "commit_90d": 115,
+  "commit_7d": 9,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -581,10 +581,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5902,6 +5902,75 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "iamnotmamad/begard-search-engine": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 84,
+   "TypeScript": 11,
+   "CSS": 5,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "TensorFormVacuum/vllm-inference-serving": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "karthikrshet/saarthi": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 33,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 85,
+   "Python": 14,
+   "Shell": 0,
+   "Dockerfile": 0,
+   "PowerShell": 0
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

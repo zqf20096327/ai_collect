@@ -146,12 +146,12 @@
   }
  },
  "NVIDIA/NeMo-Retriever": {
-  "commit_7d": 0,
-  "commit_90d": 79,
+  "commit_7d": 1,
+  "commit_90d": 77,
   "rel_ver": "26.8.2",
   "rel_pub": "2026-09-30",
-  "rel_days": 87,
-  "rel_n90": 1,
+  "rel_days": 94,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -166,10 +166,10 @@
    "Jinja": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -315,11 +315,11 @@
   }
  },
  "TencentCloudBase/CloudBase-AI-Toolkit": {
-  "commit_7d": 55,
-  "commit_90d": 997,
+  "commit_7d": 62,
+  "commit_90d": 990,
   "rel_ver": "v2.40.0",
   "rel_pub": "2026-12-24",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -339,10 +339,10 @@
    "Shell": 1,
    "Python": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

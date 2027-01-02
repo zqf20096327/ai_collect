@@ -230,11 +230,11 @@
   }
  },
  "mozilla-ai/any-agent": {
-  "commit_90d": 7,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "1.18.0",
   "rel_pub": "2026-02-18",
-  "rel_days": 286,
+  "rel_days": 318,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -246,10 +246,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -285,11 +285,11 @@
   }
  },
  "okou-ai/okou": {
-  "commit_90d": 12461,
-  "commit_7d": 1338,
-  "rel_ver": "runner-rs-v0.286.14",
-  "rel_pub": "2026-12-26",
-  "rel_days": 0,
+  "commit_90d": 13419,
+  "commit_7d": 1323,
+  "rel_ver": "ui-v1.43.4",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -305,10 +305,10 @@
    "Swift": 1,
    "Shell": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

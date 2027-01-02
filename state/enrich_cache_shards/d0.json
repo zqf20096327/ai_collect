@@ -274,12 +274,12 @@
   }
  },
  "DasterProkio/awesome-ai-companion": {
-  "commit_90d": 230,
-  "commit_7d": 15,
+  "commit_90d": 180,
+  "commit_7d": 12,
   "rel_ver": "v26.11",
   "rel_pub": "2026-12-07",
-  "rel_days": 19,
-  "rel_n90": 3,
+  "rel_days": 26,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -291,10 +291,10 @@
    "HTML": 97,
    "Python": 3
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -489,10 +489,10 @@
  },
  "datalab-to/indra": {
   "commit_90d": 33,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-12-15",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -504,10 +504,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261217",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5552,6 +5552,32 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "xujunjie-coder/CampusAgentOS": {
+  "rel_ver": "demo-2026-12-01",
+  "rel_pub": "2026-12-01",
+  "rel_days": 32,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 43,
+   "JavaScript": 38,
+   "CSS": 13,
+   "HTML": 7
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

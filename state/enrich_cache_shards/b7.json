@@ -282,13 +282,13 @@
   }
  },
  "photon-hq/spectrum-ts": {
-  "commit_7d": 1,
-  "commit_90d": 43,
-  "rel_ver": "v12.19.0",
-  "rel_pub": "2026-12-23",
-  "rel_days": 3,
+  "commit_7d": 2,
+  "commit_90d": 45,
+  "rel_ver": "spectrum-ts-staging-12.19.1-staging.52217157283.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 5,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -299,10 +299,10 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -422,11 +422,11 @@
   }
  },
  "chunkhound/chunkhound": {
-  "commit_7d": 38,
-  "commit_90d": 198,
+  "commit_7d": 91,
+  "commit_90d": 284,
   "rel_ver": "v7.0.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -442,10 +442,10 @@
    "Shell": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6041,6 +6041,29 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "petar-teodosiev/ai-visibility-skill": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-08-02",
+  "rel_days": 153,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

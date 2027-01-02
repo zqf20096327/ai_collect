@@ -212,11 +212,11 @@
   }
  },
  "deepnote/deepnote": {
-  "commit_7d": 2,
-  "commit_90d": 109,
+  "commit_7d": 5,
+  "commit_90d": 107,
   "rel_ver": "@deepnote/runtime-core@0.9.0",
   "rel_pub": "2026-12-11",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -231,10 +231,10 @@
    "Python": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -477,11 +477,11 @@
   }
  },
  "JudgmentLabs/judgeval": {
-  "commit_7d": 2,
-  "commit_90d": 85,
+  "commit_7d": 0,
+  "commit_90d": 84,
   "rel_ver": "v1.24.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -493,10 +493,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1315,7 +1315,7 @@
  },
  "Azure-Samples/JavaScript-AI-Buildathon": {
   "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1324,10 +1324,10 @@
   "sec_ids": [],
   "contrib_n": 6,
   "lang": {},
-  "enriched_at": "20261118",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4699,11 +4699,11 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261231",
+  "enriched_at": "20270102",
   "dim_ts": {
    "commit": "20261231",
    "release": "20261231",
-   "security": "20261203",
+   "security": "20270102",
    "contrib": "20261103",
    "lang": "20261103"
   }

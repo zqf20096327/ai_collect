@@ -309,11 +309,11 @@
   }
  },
  "agentconnect-md/agentconnect": {
-  "commit_7d": 242,
-  "commit_90d": 2432,
+  "commit_7d": 51,
+  "commit_90d": 2279,
   "rel_ver": "v2.24.0",
   "rel_pub": "2026-12-25",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -329,10 +329,10 @@
    "Ruby": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -424,11 +424,11 @@
   }
  },
  "OSGeo/grass": {
-  "commit_7d": 53,
-  "commit_90d": 388,
+  "commit_7d": 32,
+  "commit_90d": 379,
   "rel_ver": "8.6.0",
   "rel_pub": "2026-12-16",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -444,10 +444,10 @@
    "C++": 6,
    "AGS Script": 2
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5644,13 +5644,16 @@
    "Dockerfile": 3,
    "HTML": 3
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20270102"
+  },
+  "commit_90d": 9,
+  "commit_7d": 0
  },
  "dexisback/gaspy": {
   "rel_ver": "v2.0.0",

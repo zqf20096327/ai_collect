@@ -96,7 +96,7 @@
  },
  "onnx/models": {
   "commit_7d": 0,
-  "commit_90d": 1,
+  "commit_90d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -108,10 +108,10 @@
    "Jupyter Notebook": 98,
    "Python": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -273,11 +273,11 @@
   }
  },
  "vmoranv/jshookmcp": {
-  "commit_90d": 943,
-  "commit_7d": 107,
+  "commit_90d": 957,
+  "commit_7d": 38,
   "rel_ver": "v0.4.5",
   "rel_pub": "2026-11-16",
-  "rel_days": 40,
+  "rel_days": 47,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -297,10 +297,10 @@
    "Python": 0,
    "AppleScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -364,8 +364,8 @@
   }
  },
  "antoniolupetti/algebrica": {
-  "commit_90d": 135,
-  "commit_7d": 10,
+  "commit_90d": 148,
+  "commit_7d": 19,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -374,10 +374,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5277,6 +5277,29 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "sayomiyori/3x3090-ai-lab": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "JavaScript": 13,
+   "HTML": 6,
+   "PowerShell": 5,
+   "CSS": 5
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

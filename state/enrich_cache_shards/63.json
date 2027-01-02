@@ -4425,10 +4425,10 @@
    "JavaScript": 6,
    "Dockerfile": 1
   },
-  "enriched_at": "20261231",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20261231",
-   "security": "20261203",
+   "security": "20270102",
    "contrib": "20261024",
    "lang": "20261024",
    "commit": "20261231"

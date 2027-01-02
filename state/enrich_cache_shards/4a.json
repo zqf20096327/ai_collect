@@ -58,9 +58,9 @@
  "EthicalML/awesome-production-machine-learning": {
   "commit_7d": 3,
   "commit_90d": 30,
-  "rel_ver": "release-2026-12-01",
-  "rel_pub": "2026-12-01",
-  "rel_days": 25,
+  "rel_ver": "release-2027-01-01",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -70,10 +70,10 @@
   "sec_ids": [],
   "contrib_n": 204,
   "lang": {},
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -166,11 +166,11 @@
   }
  },
  "pytorch/TensorRT": {
-  "commit_7d": 10,
-  "commit_90d": 372,
+  "commit_7d": 0,
+  "commit_90d": 334,
   "rel_ver": "v2.15.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 43,
+  "rel_days": 50,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -186,10 +186,10 @@
    "Starlark": 1,
    "CMake": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -254,10 +254,10 @@
  },
  "Mininglamp-OSS/octo-web": {
   "commit_7d": 0,
-  "commit_90d": 48,
+  "commit_90d": 38,
   "rel_ver": "v1.20.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 68,
+  "rel_days": 75,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -273,10 +273,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5784,6 +5784,23 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "CloudDevOpsHub/MultiCloud-DevOps-AI-Challenge": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {},
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

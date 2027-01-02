@@ -5458,9 +5458,9 @@
    "HTML": 20,
    "CSS": 5
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "release": "20261203",
+   "release": "20270102",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203",
@@ -6090,6 +6090,56 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "gabotechs/MusicGPT": {
+  "commit_90d": 26,
+  "commit_7d": 26,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2027-01-01",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 92,
+   "C": 8
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "commit": "20270102",
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "Yagnik-Trivedi/SiteTailor": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 74,
+   "Astro": 19,
+   "JavaScript": 3,
+   "CSS": 2,
+   "HTML": 2
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

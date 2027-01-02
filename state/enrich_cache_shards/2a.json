@@ -30,11 +30,11 @@
   }
  },
  "PaddlePaddle/PaddleFormers": {
-  "commit_7d": 3,
+  "commit_7d": 4,
   "commit_90d": 36,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-06-19",
-  "rel_days": 190,
+  "rel_days": 197,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -48,10 +48,10 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -142,11 +142,11 @@
   }
  },
  "AgriciDaniel/claude-blog": {
-  "commit_7d": 4,
-  "commit_90d": 51,
+  "commit_7d": 1,
+  "commit_90d": 52,
   "rel_ver": "v2.4.1",
   "rel_pub": "2026-12-15",
-  "rel_days": 5,
+  "rel_days": 18,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -162,21 +162,21 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "aws/sagemaker-python-sdk": {
-  "commit_7d": 9,
-  "commit_90d": 184,
+  "commit_7d": 3,
+  "commit_90d": 155,
   "rel_ver": "v3.34.0",
   "rel_pub": "2026-12-24",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -201,22 +201,22 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "LetsFG/LetsFG": {
-  "commit_7d": 3,
+  "commit_7d": 7,
   "commit_90d": 40,
   "rel_ver": "v2026.5.103",
   "rel_pub": "2026-10-02",
-  "rel_days": 85,
-  "rel_n90": 2,
+  "rel_days": 92,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -231,10 +231,10 @@
    "QML": 19,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -628,12 +628,12 @@
   }
  },
  "fstandhartinger/jevbench": {
-  "commit_7d": 2,
-  "commit_90d": 83,
+  "commit_7d": 1,
+  "commit_90d": 12,
   "rel_ver": "v1.4.2",
   "rel_pub": "2026-09-24",
-  "rel_days": 24,
-  "rel_n90": 3,
+  "rel_days": 100,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -645,10 +645,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1229,16 +1229,16 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261203"
+   "commit": "20270102"
   },
-  "commit_90d": 121,
-  "commit_7d": 0
+  "commit_90d": 143,
+  "commit_7d": 1
  },
  "GadaaLabs/claude-code-on-steroids": {
   "rel_ver": null,
@@ -5552,11 +5552,11 @@
   }
  },
  "droidrun/mobilerun": {
-  "commit_90d": 318,
-  "commit_7d": 0,
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-12-11",
-  "rel_days": 15,
+  "commit_90d": 407,
+  "commit_7d": 45,
+  "rel_ver": "v2.0.1",
+  "rel_pub": "2026-12-31",
+  "rel_days": 2,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -5571,10 +5571,10 @@
    "Dockerfile": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
@@ -6176,6 +6176,29 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "CerberusLD/fastmusic": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 50,
+   "JavaScript": 37,
+   "Python": 7,
+   "Cuda": 3,
+   "CSS": 2
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

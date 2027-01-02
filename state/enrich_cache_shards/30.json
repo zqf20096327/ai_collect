@@ -267,11 +267,11 @@
   }
  },
  "brightdata/brightdata-mcp": {
-  "commit_90d": 197,
-  "commit_7d": 21,
-  "rel_ver": "v5.2.0",
-  "rel_pub": "2026-12-21",
-  "rel_days": 5,
+  "commit_90d": 206,
+  "commit_7d": 9,
+  "rel_ver": "v5.3.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -284,21 +284,21 @@
    "JavaScript": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "hydropix/TranslateBooksWithLLMs": {
-  "commit_90d": 368,
-  "commit_7d": 38,
+  "commit_90d": 349,
+  "commit_7d": 1,
   "rel_ver": "v1.8.6",
   "rel_pub": "2026-12-23",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -314,10 +314,10 @@
    "CSS": 2,
    "Batchfile": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1336,12 +1336,12 @@
   }
  },
  "beynar/svelte-streamdown": {
-  "commit_90d": 25,
-  "commit_7d": 0,
+  "commit_90d": 21,
+  "commit_7d": 7,
   "rel_ver": "4.2.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 65,
-  "rel_n90": 5,
+  "rel_days": 110,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1356,10 +1356,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4576,10 +4576,10 @@
   "lang": {
    "Markdown": 100
   },
-  "enriched_at": "20261231",
+  "enriched_at": "20270102",
   "dim_ts": {
    "release": "20261228",
-   "security": "20261203",
+   "security": "20270102",
    "contrib": "20261031",
    "lang": "20261031",
    "commit": "20261231"

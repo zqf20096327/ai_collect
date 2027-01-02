@@ -272,7 +272,7 @@
   "commit_7d": 7,
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-02-28",
-  "rel_days": 301,
+  "rel_days": 308,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -287,10 +287,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -323,11 +323,11 @@
   }
  },
  "Besty0728/Unity-Skills": {
-  "commit_90d": 294,
+  "commit_90d": 301,
   "commit_7d": 15,
-  "rel_ver": "v3.5.1",
-  "rel_pub": "2026-12-24",
-  "rel_days": 2,
+  "rel_ver": "v3.5.2",
+  "rel_pub": "2026-12-26",
+  "rel_days": 7,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -340,10 +340,10 @@
    "C#": 98,
    "Python": 2
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -378,11 +378,11 @@
   }
  },
  "ginlix-ai/LangAlpha": {
-  "commit_90d": 4197,
-  "commit_7d": 445,
-  "rel_ver": "desktop-v0.5.1",
-  "rel_pub": "2026-12-24",
-  "rel_days": 2,
+  "commit_90d": 4731,
+  "commit_7d": 927,
+  "rel_ver": "desktop-v0.6.1",
+  "rel_pub": "2027-01-02",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -398,10 +398,10 @@
    "CSS": 1,
    "Jinja": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -544,11 +544,11 @@
   }
  },
  "uxlfoundation/scikit-learn-intelex": {
-  "commit_90d": 138,
-  "commit_7d": 6,
+  "commit_90d": 135,
+  "commit_7d": 1,
   "rel_ver": "2026.4.0",
   "rel_pub": "2026-12-21",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -564,10 +564,10 @@
    "Cython": 1,
    "CMake": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5788,6 +5788,29 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "NafisRayan/ULTRON-OS": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 77,
+   "TypeScript": 11,
+   "Rust": 6,
+   "Kotlin": 3,
+   "HTML": 1
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

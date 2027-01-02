@@ -30,11 +30,11 @@
   }
  },
  "jackwener/OpenCLI": {
-  "commit_7d": 59,
-  "commit_90d": 344,
+  "commit_7d": 2,
+  "commit_90d": 346,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -49,10 +49,10 @@
    "HTML": 3,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4484,11 +4484,11 @@
   }
  },
  "EvolvingLMMs-Lab/LLaVA-OneVision-2.5": {
-  "commit_90d": 162,
-  "commit_7d": 36,
+  "commit_90d": 156,
+  "commit_7d": 11,
   "rel_ver": "2.0",
   "rel_pub": "2026-08-06",
-  "rel_days": 142,
+  "rel_days": 149,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4504,10 +4504,10 @@
    "Cuda": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261219",
    "contrib": "20261119",
    "lang": "20261119"

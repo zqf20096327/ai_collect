@@ -242,9 +242,9 @@
   }
  },
  "Barca0412/Introduction-to-Quantitative-Finance": {
-  "commit_7d": 110,
-  "commit_90d": 475,
-  "rel_ver": "research-data",
+  "commit_7d": 137,
+  "commit_90d": 599,
+  "rel_ver": "coverage-index",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -254,17 +254,17 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   },
-  "rel_pub": "2026-12-21",
-  "rel_days": 5,
-  "rel_n90": 6,
+  "rel_pub": "2026-12-30",
+  "rel_days": 3,
+  "rel_n90": 8,
   "rel_pre": false
  },
  "datawhalechina/key-book": {
@@ -5494,6 +5494,23 @@
    "security": "20270101",
    "contrib": "20270101",
    "lang": "20270101"
+  }
+ },
+ "darshanlarekal/freeblood": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }

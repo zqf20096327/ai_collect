@@ -191,11 +191,11 @@
   }
  },
  "fnnx-ai/scikit-llm": {
-  "commit_7d": 6,
+  "commit_7d": 0,
   "commit_90d": 7,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-12-13",
-  "rel_days": 1,
+  "rel_days": 20,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -207,10 +207,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

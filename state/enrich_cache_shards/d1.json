@@ -261,10 +261,10 @@
    "Python": 96,
    "JavaScript": 4
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -405,11 +405,11 @@
   }
  },
  "thu-pacman/chitu": {
-  "commit_90d": 215,
-  "commit_7d": 18,
+  "commit_90d": 220,
+  "commit_7d": 15,
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-07-02",
-  "rel_days": 177,
+  "rel_days": 184,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -425,10 +425,10 @@
    "Shell": 2,
    "Dockerfile": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -461,12 +461,12 @@
   }
  },
  "inferstep/ATLAS": {
-  "commit_90d": 59,
+  "commit_90d": 40,
   "commit_7d": 0,
   "rel_ver": "v3.1.8",
   "rel_pub": "2026-12-12",
-  "rel_days": 14,
-  "rel_n90": 5,
+  "rel_days": 21,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 7,
@@ -489,10 +489,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5195,11 +5195,11 @@
   }
  },
  "mixelpixx/KiCAD-MCP-Server": {
-  "commit_90d": 818,
-  "commit_7d": 94,
+  "commit_90d": 949,
+  "commit_7d": 62,
   "rel_ver": "v2.10.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 23,
+  "rel_days": 30,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -5215,10 +5215,10 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20270102",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20270102",
+   "release": "20270102",
    "security": "20261214",
    "contrib": "20261114",
    "lang": "20261114"
@@ -6466,6 +6466,44 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "iamNCJ/MatDuet": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "Dockerfile": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
+  }
+ },
+ "tentenco/awesome-nsfw-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20270102",
+  "dim_ts": {
+   "release": "20270102",
+   "security": "20270102",
+   "contrib": "20270102",
+   "lang": "20270102"
   }
  }
 }
